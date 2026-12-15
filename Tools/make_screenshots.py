@@ -98,12 +98,12 @@ FRAMES = {
     # its personality; the locale's other frames are the English ones above.
     # The captions reuse that locale's listing copy.
     "es/01-menubar": dict(
-        eyebrow="La hora, en palabras",
+        eyebrow="La hora en palabras",
         headline="En vez de 21:38, tu barra de menús dice «las diez menos veinte».",
         shots=[("menubar-spanish.png", 2.4, 33)],
     ),
     "fr/01-menubar": dict(
-        eyebrow="L’heure, en toutes lettres",
+        eyebrow="L’heure en toutes lettres",
         headline="Au lieu de 21:38, votre barre des menus affiche «\u00a0dix heures moins vingt\u00a0».",
         shots=[("menubar-french.png", 2.4, 33)],
     ),
