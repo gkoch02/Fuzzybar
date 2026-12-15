@@ -17,7 +17,8 @@ with all of them stacked on a transparent ground. The README embeds the
 stack; plumpbug.dev's FuzzyBar page copies the singles.
 
 Captions reuse the App Store listing copy (subtitle, promotional text,
-description). Edit them here and nowhere else.
+description). Edit them here and nowhere else. A frame named
+"<language>/<frame>" is that locale's own, written to captioned/<language>/.
 
 The menubar raws were shot with the other menubar items hidden, so the
 strips differ only in the phrase. The phrase changes with the clock, so
@@ -93,6 +94,24 @@ FRAMES = {
         headline="No Dock icon, no network, no analytics, no account.",
         shots=[("settings.png", "fit")],
     ),
+    # Each translated listing's first frame, in that language and showing
+    # its personality; the locale's other frames are the English ones above.
+    # The captions reuse that locale's listing copy.
+    "es/01-menubar": dict(
+        eyebrow="La hora en palabras",
+        headline="En vez de 21:38, tu barra de menús dice «las diez menos veinte».",
+        shots=[("menubar-spanish.png", 2.4, 33)],
+    ),
+    "fr/01-menubar": dict(
+        eyebrow="L’heure en toutes lettres",
+        headline="Au lieu de 21:38, votre barre des menus affiche «\u00a0dix heures moins vingt\u00a0».",
+        shots=[("menubar-french.png", 2.4, 33)],
+    ),
+    "de/01-menubar": dict(
+        eyebrow="Die Uhrzeit in Worten",
+        headline="Statt 21:38 steht in deiner Menüleiste „zwanzig vor zehn“.",
+        shots=[("menubar-german.png", 2.4, 33)],
+    ),
 }
 
 
@@ -123,10 +142,11 @@ def gradient(size, top, bottom):
 
 def wrap(draw, text, fnt, width):
     """Balanced word wrap: as few lines as fit, then the narrowest measure
-    that still gives that many, so no line is left holding one word."""
+    that still gives that many, so no line is left holding one word.
+    Breaks only at plain spaces, so a no-break space (French « ») holds."""
     def greedy(w):
         lines, line = [], []
-        for word in text.split():
+        for word in text.split(" "):
             trial = " ".join(line + [word])
             if line and draw.textlength(trial, font=fnt) > w:
                 lines.append(" ".join(line))
@@ -244,7 +264,7 @@ def render(name, spec, s):
             shadowed(img, im, (x, y), blur=8 * s, alpha=110)
         y += im.height + gap
 
-    OUT.mkdir(exist_ok=True)
+    (OUT / name).parent.mkdir(parents=True, exist_ok=True)
     img.convert("RGB").save(OUT / f"{name}.png", optimize=True)
     print(f"wrote {OUT.relative_to(ROOT)}/{name}.png {img.width}x{img.height}")
 
