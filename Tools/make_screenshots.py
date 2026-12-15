@@ -17,9 +17,8 @@ with all of them stacked on a transparent ground. The README embeds the
 stack; plumpbug.dev's FuzzyBar page copies the singles.
 
 Captions reuse the App Store listing copy (subtitle, promotional text,
-description) in docs/APP_STORE.md. Edit them here and nowhere else. A
-frame named "<language>/<frame>" is that locale's own, written to
-captioned/<language>/.
+description). Edit them here and nowhere else. A frame named
+"<language>/<frame>" is that locale's own, written to captioned/<language>/.
 
 The menubar raws were shot with the other menubar items hidden, so the
 strips differ only in the phrase. The phrase changes with the clock, so
@@ -97,7 +96,7 @@ FRAMES = {
     ),
     # Each translated listing's first frame, in that language and showing
     # its personality; the locale's other frames are the English ones above.
-    # The captions reuse docs/APP_STORE.md's copy for that locale.
+    # The captions reuse that locale's listing copy.
     "es/01-menubar": dict(
         eyebrow="La hora, en palabras",
         headline="En vez de 21:38, tu barra de menús dice «las diez menos veinte».",

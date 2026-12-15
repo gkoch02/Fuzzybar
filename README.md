@@ -192,7 +192,6 @@ FuzzyBar asks for.
 | `docs/CODE_TOUR.md` | A walk through the code for newcomers: one minute from the timer to the menubar |
 | `Examples/`, `docs/PERSONALITY_FORMAT.md` | An example personality file and the format it follows |
 | `Assets/` | Icon renderer, the generated `.icns`, and the store screenshots (raws plus captioned set), and the README banner |
-| `docs/APP_STORE.md` | The App Store listing in English, Spanish, French and German |
 | `Tools/make_screenshots.py` | Renders the captioned screenshots from the raws, with each translated listing's first frame |
 | `Tools/capture_build.sh` | Launches a copy with its clock held at one time, for taking the raws |
 | `Tools/make_banner.py` | Renders the README banner |
