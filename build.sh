@@ -4,13 +4,19 @@
 # Signing: set SIGN_IDENTITY to a Developer ID / Apple Distribution certificate
 # name (or SHA-1) to produce a properly signed build. Unset, the app is ad-hoc
 # signed, which is fine for running locally. Never commit certificates or keys.
+#
+# Architectures: ARCHS="arm64 x86_64" builds a universal binary; the default
+# is Apple Silicon only, which is quicker and all a local build needs.
 set -euo pipefail
 cd "$(dirname "$0")"
 
 SIGN_IDENTITY="${SIGN_IDENTITY:--}"
 
-swift build -c release --arch arm64
-BIN="$(swift build -c release --arch arm64 --show-bin-path)/FuzzyBar"
+ARCH_FLAGS=()
+for arch in ${=ARCHS:-arm64}; do ARCH_FLAGS+=(--arch "$arch"); done
+
+swift build -c release "${ARCH_FLAGS[@]}"
+BIN="$(swift build -c release "${ARCH_FLAGS[@]}" --show-bin-path)/FuzzyBar"
 [[ -x "$BIN" ]] || { echo "Missing built executable: $BIN" >&2; exit 1; }
 
 # Assemble and sign in a temp dir: folders under iCloud/Desktop sync pick up
