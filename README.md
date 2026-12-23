@@ -17,8 +17,12 @@ Click it for the exact time, today's date, a month calendar, and a couple of
 menu items.
 
 **[Get it on the Mac App Store](https://apps.apple.com/us/app/id6813746171)** for
-$0.99, a signed universal build the store installs and keeps updated, or build it
-yourself for free from this repository (below). It's the same app either way.
+$0.99, a signed universal build the store installs and keeps updated. Or get it
+free: download `FuzzyBar-<version>.zip` from the
+[latest release](https://github.com/gkoch02/Fuzzybar/releases/latest), unzip it and
+drag FuzzyBar to Applications, or build it yourself from this repository (below).
+It's the same app each way; only the store's copy updates itself, so a
+downloaded one is replaced by hand when a new release appears.
 
 FuzzyBar exists because the fuzzy clock I'd used for years stopped getting
 updates and still ran under Rosetta. This one is a small amount of Swift,
@@ -38,7 +42,8 @@ icon, uses no network and keeps nothing running it doesn't need.
 
 - macOS 14 Sonoma or later
 - Xcode 15 or later (command line tools are enough) to build from source; the
-  [Mac App Store](https://apps.apple.com/us/app/id6813746171) build needs nothing else
+  [Mac App Store](https://apps.apple.com/us/app/id6813746171) build and the
+  release download need nothing else
 
 ## Build and install
 
@@ -69,6 +74,11 @@ Store archives (App Sandbox, automatic signing, the asset-catalog icon). After
 **Product → Archive**, run `Tools/check_archive.sh` before uploading: it fails a
 Debug archive or a build number the project has moved past.
 Day-to-day builds and tests still go through SwiftPM and `build.sh`.
+
+The release download comes from `Tools/release_zip.sh`, which runs `build.sh`
+with a Developer ID certificate, has Apple notarize the result and zips it;
+`--upload` attaches the zip to the version's GitHub release. Its header lists
+the credentials it needs.
 
 ## Tests
 
@@ -198,6 +208,7 @@ FuzzyBar asks for.
 | `Tools/check_archive.sh` | Checks an Xcode archive is a Release build of the bumped version |
 | `Resources/` | Asset catalog (app icon) and the privacy manifest for the Xcode build |
 | `build.sh` | Builds, signs, and optionally installs the app bundle |
+| `Tools/release_zip.sh` | Makes the notarized zip attached to each GitHub release |
 | `project.yml`, `FuzzyBar.xcodeproj` | XcodeGen spec and the generated project for App Store archives |
 | `FuzzyBar.entitlements` | App Sandbox, plus reading and writing files the user picks |
 
