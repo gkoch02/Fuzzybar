@@ -39,8 +39,9 @@ TAG="v$VERSION"
 if (( UPLOAD )); then
     [[ "$(git rev-parse HEAD)" == "$(git rev-parse "$TAG^{commit}" 2>/dev/null)" ]] \
         || { echo "HEAD is not $TAG; check out the tag to upload its build." >&2; exit 1; }
-    [[ -z "$(git status --porcelain --untracked-files=no)" ]] \
-        || { echo "The checkout has uncommitted changes." >&2; exit 1; }
+    # Untracked files count: SwiftPM compiles any source it finds in the tree.
+    [[ -z "$(git status --porcelain)" ]] \
+        || { echo "The checkout has uncommitted or untracked files." >&2; exit 1; }
 fi
 
 SIGN_IDENTITY="${SIGN_IDENTITY:-Developer ID Application}" ARCHS="arm64 x86_64" ./build.sh
